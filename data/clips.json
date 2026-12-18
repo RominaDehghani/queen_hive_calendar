@@ -1,0 +1,18 @@
+[
+  {
+    "file": "audio/2022-06-04_0930_hive-3693.wav",
+    "hive": "3693",
+    "queenless": true,
+    "date": "2022-06-04",
+    "time": "09:30",
+    "seconds": 20.0
+  },
+  {
+    "file": "audio/2022-06-04_0930_hive-3627.wav",
+    "hive": "3627",
+    "queenless": false,
+    "date": "2022-06-04",
+    "time": "09:30",
+    "seconds": 20.0
+  }
+]

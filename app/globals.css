@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  /* One color per explanation, used the same way on the whole page:
+     pink = queen and acoustic models, amber = hive, blue = date and calendar. */
+  --color-ink: #1a1030;
+  --color-ink-soft: #4b4263;
+  --color-line: #dcd6e6;
+  --color-mist: #f4f1f9;
+
+  --color-queen: #ff7fb0;
+  --color-queen-100: #fde3ee;
+  --color-queen-300: #f08bb6;
+  --color-queen-500: #d6246e;
+  --color-queen-700: #8f0a48;
+
+  --color-hive: #ffb70f;
+  --color-hive-100: #ffe7ad;
+  --color-hive-300: #f5a524;
+  --color-hive-500: #e8730c;
+  --color-hive-700: #a83206;
+
+  --color-cal: #6fb7ff;
+  --color-cal-100: #dcedff;
+  --color-cal-500: #1560d4;
+  --color-cal-700: #0b3f94;
+
+  --color-context: #8f84ab;
+  --color-context-100: #d3cbe3;
+
+  --font-sans: var(--font-albert), system-ui, sans-serif;
+  --font-display: var(--font-shoulders), Impact, sans-serif;
+
+  --ease-door: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    /* On a projector everything grows with the screen, limited by its height. */
+    font-size: clamp(16px, min(1.111vw, 1.975svh), 26px);
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+@utility num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Doors: the open one takes five shares of the row, the closed ones keep one each. */
+.doors {
+  container-type: inline-size;
+}
+.door {
+  flex: 1 1 0%;
+  min-width: 0;
+  transition: flex-grow 0.7s var(--ease-door);
+}
+.door[data-open="true"] {
+  flex-grow: 5;
+}
+.door-name {
+  font-size: clamp(3.5rem, 8.4cqw, 9.5rem);
+  transition: font-size 0.7s var(--ease-door);
+}
+.door[data-open="true"] .door-name {
+  font-size: clamp(3rem, 5.4cqw, 6rem);
+}
+.doors[data-any="true"] .door[data-open="false"] .door-name {
+  font-size: clamp(2rem, 3.1cqw, 3.6rem);
+}
+.door-panel {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0s 0.2s;
+}
+.door[data-open="true"] .door-panel {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.45s 0.25s,
+    visibility 0s;
+}
+
+/* Marks grow from their baseline once, when a door opens. */
+.door[data-open="true"] .grow-x {
+  animation: grow-x 0.7s 0.3s var(--ease-door) backwards;
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .door-panel {
+    width: calc(100cqw * 5 / 7);
+  }
+}
+
+@media (max-width: 1023px) {
+  .door-panel {
+    display: none;
+  }
+  .door[data-open="true"] .door-panel {
+    display: flex;
+  }
+  .doors .door .door-name,
+  .doors[data-any="true"] .door[data-open] .door-name {
+    font-size: 3.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
